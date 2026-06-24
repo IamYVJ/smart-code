@@ -37,6 +37,34 @@ function setupTabs() {
   activate(TAB_META[saved] ? saved : 'qr');
 }
 
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0d1117' : '#fafafb');
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const dark = theme === 'dark';
+    btn.innerHTML = icon(dark ? 'sun' : 'moon', 19);
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
+  }
+}
+
+function setupThemeToggle() {
+  // The inline head script already set data-theme (saved pref or system).
+  let current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyTheme(current);
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    current = current === 'dark' ? 'light' : 'dark';
+    storage.set('theme', current);
+    applyTheme(current);
+  });
+}
+
 function decorateIconButtons() {
   // Buttons/labels that declared a data-icon get the SVG prepended.
   document.querySelectorAll('[data-icon]').forEach((node) => {
@@ -65,6 +93,7 @@ function boot() {
   if (typeof QRCodeStyling === 'undefined' || typeof JsBarcode === 'undefined') {
     toast('Some assets failed to load — check your connection and refresh', 'error');
   }
+  setupThemeToggle();
   decorateIconButtons();
   safe('QR generator', initQrMode);
   safe('Barcode generator', initBarcodeMode);

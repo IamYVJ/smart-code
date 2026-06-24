@@ -6,11 +6,26 @@
   <title>Smart Code — QR &amp; Barcode Studio</title>
   <meta name="description" content="Generate QR codes and barcodes, or scan to decode — entirely in your browser. Nothing you enter, upload, or scan ever leaves your device." />
   <meta name="theme-color" content="#fafafb" />
-  <meta name="color-scheme" content="light" />
+  <meta name="color-scheme" content="light dark" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icons/icon.svg" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    // Apply the saved (or system) theme before first paint to avoid a flash.
+    (function () {
+      try {
+        var saved = localStorage.getItem('smartcode:theme');
+        var theme = saved ? JSON.parse(saved) : null;
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -19,9 +34,12 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-name">Smart<span class="brand-accent">Code</span></span>
       </a>
-      <div class="privacy-badge" title="Everything runs locally in your browser">
-        <span class="dot" aria-hidden="true"></span>
-        <span>100% client-side &middot; nothing leaves your device</span>
+      <div class="header-actions">
+        <div class="privacy-badge" title="Everything runs locally in your browser">
+          <span class="dot" aria-hidden="true"></span>
+          <span>100% client-side &middot; nothing leaves your device</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode" aria-pressed="false"></button>
       </div>
     </div>
   </header>
