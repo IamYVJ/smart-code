@@ -1,1 +1,22 @@
+# Claude Code
 /.claude
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local tooling (e.g. `npx serve`)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.cache/
+
+# Logs
+*.log
