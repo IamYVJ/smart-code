@@ -1,0 +1,20 @@
+{
+  "name": "Smart Code — QR & Barcode Studio",
+  "short_name": "Smart Code",
+  "description": "Generate QR codes and barcodes, or scan to decode — entirely in your browser.",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fafafb",
+  "theme_color": "#fafafb",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
