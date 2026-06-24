@@ -1,12 +1,13 @@
 // Minimal offline-first service worker. All paths are relative so the app works
 // from any GitHub Pages subpath. Bump CACHE to ship updated assets.
 
-const CACHE = 'smart-code-v3';
+const CACHE = 'smart-code-v4';
 
 const ASSETS = [
   './',
   './index.html',
   './css/styles.css',
+  './fonts/manrope-variable.woff2',
   './manifest.webmanifest',
   './icons/icon.svg',
   './js/app.js',

@@ -53,6 +53,7 @@ js/
     barcodeMode.js      Barcode UI wiring
     scanMode.js         Scan UI wiring
 vendor/                 Locally bundled libraries (offline-friendly)
+fonts/                  Bundled Manrope variable font (offline-friendly)
 sw.js                   Service worker (precache app shell + libraries)
 manifest.webmanifest    Web app manifest
 icons/icon.svg          App icon
