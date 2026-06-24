@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Code — QR &amp; Barcode Studio</title>
+  <meta name="description" content="Generate QR codes and barcodes, or scan to decode — entirely in your browser. Nothing you enter, upload, or scan ever leaves your device." />
+  <meta name="theme-color" content="#fafafb" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Smart Code home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Smart<span class="brand-accent">Code</span></span>
+      </a>
+      <div class="privacy-badge" title="Everything runs locally in your browser">
+        <span class="dot" aria-hidden="true"></span>
+        <span>100% client-side &middot; nothing leaves your device</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <section class="intro">
+      <h1>QR &amp; Barcode Studio</h1>
+      <p class="lede">Create polished QR codes and barcodes, customise every detail, and download crisp PNG, JPG or vector SVG — or scan to decode. It all happens in your browser.</p>
+      <div class="mode-tabs" role="tablist" aria-label="Choose a tool">
+        <button class="mode-tab is-active" data-mode="qr" role="tab" aria-selected="true" id="tab-qr"></button>
+        <button class="mode-tab" data-mode="barcode" role="tab" aria-selected="false" id="tab-barcode"></button>
+        <button class="mode-tab" data-mode="scan" role="tab" aria-selected="false" id="tab-scan"></button>
+      </div>
+    </section>
+
+    <!-- ============================ QR ============================ -->
+    <section class="panel is-active" id="panel-qr" role="tabpanel" aria-labelledby="tab-qr">
+      <div class="workspace">
+        <div class="card options-card">
+          <div class="card-head">
+            <h2>Content</h2>
+            <div class="head-actions">
+              <button class="btn btn--soft btn--sm" id="qr-sample" type="button" data-icon="wand">Sample</button>
+              <button class="btn btn--soft btn--sm" id="qr-clear" type="button" data-icon="trash">Clear</button>
+            </div>
+          </div>
+
+          <div class="type-chips" id="qr-types" role="group" aria-label="Content type"></div>
+          <div id="qr-fields" class="dynamic-fields"></div>
+
+          <hr class="divider" />
+          <h3 class="section-title">Style</h3>
+
+          <div class="field-grid">
+            <div class="field field--half">
+              <label class="field-label" for="qr-size">Size <span class="val" id="qr-size-val"></span></label>
+              <input class="range" type="range" id="qr-size" min="160" max="1024" step="8" value="320" />
+            </div>
+            <div class="field field--half">
+              <label class="field-label" for="qr-margin">Quiet zone <span class="val" id="qr-margin-val"></span></label>
+              <input class="range" type="range" id="qr-margin" min="0" max="24" step="1" value="8" />
+            </div>
+            <div class="field field--half">
+              <label class="field-label" for="qr-ecc">Error correction</label>
+              <select class="input" id="qr-ecc">
+                <option value="L">L &middot; ~7%</option>
+                <option value="M" selected>M &middot; ~15%</option>
+                <option value="Q">Q &middot; ~25%</option>
+                <option value="H">H &middot; ~30%</option>
+              </select>
+            </div>
+            <div class="field field--half">
+              <label class="field-label" for="qr-dot">Module style</label>
+              <select class="input" id="qr-dot">
+                <option value="square">Square</option>
+                <option value="rounded">Rounded</option>
+                <option value="dots">Dots</option>
+                <option value="classy">Classy</option>
+                <option value="extra-rounded">Extra rounded</option>
+              </select>
+            </div>
+            <div class="field field--half">
+              <label class="field-label" for="qr-eye">Corner style</label>
+              <select class="input" id="qr-eye">
+                <option value="">Auto</option>
+                <option value="square">Square</option>
+                <option value="extra-rounded">Rounded</option>
+                <option value="dot">Dot</option>
+              </select>
+            </div>
+            <div class="field field--half">
+              <label class="field-label">Colours</label>
+              <div class="color-row">
+                <label class="color-swatch" title="Foreground">
+                  <input type="color" id="qr-fg" value="#0f172a" /><span>FG</span>
+                </label>
+                <label class="color-swatch" title="Background">
+                  <input type="color" id="qr-bg" value="#ffffff" /><span>BG</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <label class="field field--check">
+            <input type="checkbox" id="qr-transparent" class="check-input" />
+            <span class="check-box"></span>
+            <span class="check-label">Transparent background (PNG &amp; SVG)</span>
+          </label>
+
+          <label class="field field--check">
+            <input type="checkbox" id="qr-gradient-on" class="check-input" />
+            <span class="check-box"></span>
+            <span class="check-label">Foreground gradient</span>
+          </label>
+          <div class="field-grid gradient-controls" id="qr-gradient-controls" hidden>
+            <div class="field field--half">
+              <label class="field-label">Gradient colour</label>
+              <div class="color-row">
+                <label class="color-swatch" title="Gradient end colour">
+                  <input type="color" id="qr-gradient-color" value="#059669" /><span>End</span>
+                </label>
+              </div>
+            </div>
+            <div class="field field--half">
+              <label class="field-label" for="qr-gradient-type">Gradient type</label>
+              <select class="input" id="qr-gradient-type">
+                <option value="linear">Linear</option>
+                <option value="radial">Radial</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="divider" />
+          <h3 class="section-title">Logo <span class="muted-tag">optional</span></h3>
+          <div class="logo-row">
+            <label class="btn btn--ghost btn--sm" data-icon="image">
+              <input type="file" id="qr-logo" accept="image/*" hidden />
+              Choose image
+            </label>
+            <button class="btn btn--soft btn--sm" id="qr-logo-clear" type="button" hidden data-icon="close">Remove</button>
+            <span class="logo-name" id="qr-logo-name"></span>
+          </div>
+          <div class="field" id="qr-logo-size-field" hidden>
+            <label class="field-label" for="qr-logo-size">Logo size <span class="val" id="qr-logo-size-val"></span></label>
+            <input class="range" type="range" id="qr-logo-size" min="10" max="50" step="1" value="30" />
+            <p class="field-help">Tip: raise error correction to H so the code still scans with a logo.</p>
+          </div>
+
+          <details class="batch">
+            <summary>Batch generation</summary>
+            <p class="field-help">One value per line (or upload a .csv / .txt). Each line fills the first field of the current content type. Downloads as a ZIP.</p>
+            <textarea class="input" id="qr-batch-input" rows="4" placeholder="https://example.com/1&#10;https://example.com/2"></textarea>
+            <div class="batch-row">
+              <label class="btn btn--ghost btn--sm" data-icon="upload">
+                <input type="file" id="qr-batch-file" accept=".csv,.txt,text/plain,text/csv" hidden />
+                Upload list
+              </label>
+              <select class="input input--sm" id="qr-batch-format">
+                <option value="png">PNG</option>
+                <option value="svg">SVG</option>
+              </select>
+              <button class="btn btn--primary btn--sm" id="qr-batch-go" type="button" data-icon="download">Generate ZIP</button>
+            </div>
+            <p class="batch-status" id="qr-batch-status"></p>
+          </details>
+        </div>
+
+        <div class="card preview-card">
+          <div class="preview-stage">
+            <div class="preview-frame checker" id="qr-preview" aria-live="polite"></div>
+          </div>
+          <div class="note-host" id="qr-note"></div>
+          <div class="export">
+            <input class="input" id="qr-filename" value="smart-code" aria-label="File name" />
+            <div class="export-controls">
+              <select class="input input--sm" id="qr-format" aria-label="File format">
+                <option value="png">PNG</option>
+                <option value="jpg">JPG</option>
+                <option value="svg">SVG</option>
+              </select>
+              <select class="input input--sm" id="qr-scale" aria-label="Resolution">
+                <option value="1">1×</option>
+                <option value="2" selected>2×</option>
+                <option value="4">4×</option>
+              </select>
+            </div>
+            <div class="export-buttons">
+              <button class="btn btn--primary" id="qr-download" type="button" data-icon="download">Download</button>
+              <button class="btn btn--ghost" id="qr-copy" type="button" data-icon="copy">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== BARCODE ========================== -->
+    <section class="panel" id="panel-barcode" role="tabpanel" aria-labelledby="tab-barcode" hidden>
+      <div class="workspace">
+        <div class="card options-card">
+          <div class="card-head">
+            <h2>Content</h2>
+            <div class="head-actions">
+              <button class="btn btn--soft btn--sm" id="bc-sample" type="button" data-icon="wand">Sample</button>
+              <button class="btn btn--soft btn--sm" id="bc-clear" type="button" data-icon="trash">Clear</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="bc-format">Symbology</label>
+            <select class="input" id="bc-format"></select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="bc-value">Value</label>
+            <input class="input" id="bc-value" placeholder="" autocomplete="off" />
+            <p class="field-help" id="bc-help"></p>
+          </div>
+          <div class="encoded-line" id="bc-encoded" hidden></div>
+
+          <hr class="divider" />
+          <h3 class="section-title">Style</h3>
+          <div class="field-grid">
+            <div class="field field--half">
+              <label class="field-label" for="bc-barwidth">Bar width <span class="val" id="bc-barwidth-val"></span></label>
+              <input class="range" type="range" id="bc-barwidth" min="1" max="6" step="0.5" value="2" />
+            </div>
+            <div class="field field--half">
+              <label class="field-label" for="bc-height">Height <span class="val" id="bc-height-val"></span></label>
+              <input class="range" type="range" id="bc-height" min="20" max="200" step="2" value="90" />
+            </div>
+            <div class="field field--half">
+              <label class="field-label" for="bc-margin">Quiet zone <span class="val" id="bc-margin-val"></span></label>
+              <input class="range" type="range" id="bc-margin" min="0" max="40" step="1" value="10" />
+            </div>
+            <div class="field field--half">
+              <label class="field-label" for="bc-fontsize">Text size <span class="val" id="bc-fontsize-val"></span></label>
+              <input class="range" type="range" id="bc-fontsize" min="8" max="40" step="1" value="18" />
+            </div>
+            <div class="field field--half">
+              <label class="field-label">Colours</label>
+              <div class="color-row">
+                <label class="color-swatch" title="Bars">
+                  <input type="color" id="bc-linecolor" value="#0f172a" /><span>Bars</span>
+                </label>
+                <label class="color-swatch" title="Background">
+                  <input type="color" id="bc-bg" value="#ffffff" /><span>BG</span>
+                </label>
+              </div>
+            </div>
+            <div class="field field--half">
+              <label class="field-label" for="bc-text">Text override</label>
+              <input class="input" id="bc-text" placeholder="Defaults to value" autocomplete="off" />
+            </div>
+          </div>
+
+          <label class="field field--check">
+            <input type="checkbox" id="bc-displayvalue" class="check-input" checked />
+            <span class="check-box"></span>
+            <span class="check-label">Show human-readable text</span>
+          </label>
+          <label class="field field--check">
+            <input type="checkbox" id="bc-transparent" class="check-input" />
+            <span class="check-box"></span>
+            <span class="check-label">Transparent background</span>
+          </label>
+
+          <details class="batch">
+            <summary>Batch generation</summary>
+            <p class="field-help">One value per line (or upload a .csv / .txt). Invalid values for the chosen symbology are skipped. Downloads as a ZIP.</p>
+            <textarea class="input" id="bc-batch-input" rows="4" placeholder="012345678905&#10;036000291452"></textarea>
+            <div class="batch-row">
+              <label class="btn btn--ghost btn--sm" data-icon="upload">
+                <input type="file" id="bc-batch-file" accept=".csv,.txt,text/plain,text/csv" hidden />
+                Upload list
+              </label>
+              <select class="input input--sm" id="bc-batch-format">
+                <option value="png">PNG</option>
+                <option value="svg">SVG</option>
+              </select>
+              <button class="btn btn--primary btn--sm" id="bc-batch-go" type="button" data-icon="download">Generate ZIP</button>
+            </div>
+            <p class="batch-status" id="bc-batch-status"></p>
+          </details>
+        </div>
+
+        <div class="card preview-card">
+          <div class="preview-stage">
+            <div class="preview-frame checker preview-frame--wide" id="bc-preview" aria-live="polite"></div>
+          </div>
+          <div class="note-host" id="bc-note"></div>
+          <div class="export">
+            <input class="input" id="bc-filename" value="barcode" aria-label="File name" />
+            <div class="export-controls">
+              <select class="input input--sm" id="bc-export-format" aria-label="File format">
+                <option value="svg">SVG</option>
+                <option value="png">PNG</option>
+              </select>
+            </div>
+            <div class="export-buttons">
+              <button class="btn btn--primary" id="bc-download" type="button" data-icon="download">Download</button>
+              <button class="btn btn--ghost" id="bc-copy" type="button" data-icon="copy">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== SCAN =========================== -->
+    <section class="panel" id="panel-scan" role="tabpanel" aria-labelledby="tab-scan" hidden>
+      <div class="workspace">
+        <div class="card options-card">
+          <div class="card-head"><h2>Scan a code</h2></div>
+          <p class="scan-privacy">
+            <span class="lock" aria-hidden="true"></span>
+            Frames are decoded on your device only — never uploaded.
+          </p>
+
+          <div class="camera-stage">
+            <video id="scan-video" playsinline muted></video>
+            <div class="camera-overlay" id="scan-overlay"><span>Camera preview</span></div>
+          </div>
+
+          <div class="field" id="scan-device-field" hidden>
+            <label class="field-label" for="scan-device">Camera</label>
+            <select class="input" id="scan-device"></select>
+          </div>
+          <div class="scan-controls">
+            <button class="btn btn--primary" id="scan-start" type="button" data-icon="camera">Start camera</button>
+            <button class="btn btn--ghost" id="scan-stop" type="button" data-icon="close" hidden>Stop</button>
+          </div>
+
+          <div class="drop-zone" id="scan-drop" tabindex="0" role="button" aria-label="Upload or drop an image to decode">
+            <span class="drop-icon" data-icon="upload" aria-hidden="true"></span>
+            <p>Drop an image here, or <span class="link-like">browse</span></p>
+            <p class="field-help">PNG, JPG, GIF, WebP — decoded locally</p>
+            <input type="file" id="scan-file" accept="image/*" hidden />
+          </div>
+          <div class="note-host" id="scan-status"></div>
+        </div>
+
+        <div class="card preview-card">
+          <div class="card-head"><h2>Result</h2></div>
+          <div class="scan-empty" id="scan-empty">
+            <span data-icon="scan" aria-hidden="true"></span>
+            <p>Decoded content will appear here.</p>
+          </div>
+          <div class="scan-result" id="scan-result" hidden>
+            <span class="type-badge" id="scan-type"></span>
+            <pre class="scan-output" id="scan-output"></pre>
+            <div class="scan-info" id="scan-info"></div>
+            <div class="scan-actions" id="scan-actions"></div>
+            <button class="btn btn--ghost btn--sm" id="scan-copy" type="button" data-icon="copy">Copy text</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-tag">Client-side QR &amp; barcode tools for everyone.</p>
+      <p class="footer-credit">Developed by <a href="https://iamyvj.github.io/" target="_blank" rel="noopener noreferrer">Yashvardhan Jain</a></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">Smart Code needs JavaScript enabled to generate and scan codes — all processing still stays in your browser.</div>
+  </noscript>
+
+  <script src="vendor/qr-code-styling.js"></script>
+  <script src="vendor/jsbarcode.min.js"></script>
+  <script src="vendor/zxing.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
